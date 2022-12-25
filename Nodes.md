@@ -34,6 +34,15 @@ A store will never be modified after it has been written and they can be seen as
 Since immutable stores are created once in a while because of dirty data, we need to clean up occasionally to remove some of them.
 This process is called _compaction_ (inspired by Apache Cassandra which works in a similar way.)
 
+Currently only one compaction strategy is supported: find the two smallest stores and merge them into a single new one.
+
+Because stores are sorted by key and every item has a sequence number, it's very straightforward (and efficient) to perform this merge. If a key exists in both stores only the latest (by sequence number) is included in the new store.
+
+## Lock nodes
+
+## Blob nodes
+
+## Housekeeping
 
 
 
