@@ -43,6 +43,16 @@ Because stores are sorted by key and every item has a sequence number, it's very
 ## Blob nodes
 
 ## Housekeeping
+_Jelly_ does not spawn any threads itself, so the application must do that if it wants to benefit from multi-threading. However, _jelly_ is designed to work in a multi-threaded environment, you just need to be careful from which threads your call particular methods of the node.
+
+* Request-type methods (get, set, etc) can be called from any thread.
+* _ProcessRequests_ must be called from the "main thread", i.e. the thread that owns the node object. When called, this method batch and process all incoming requests. Write requests will be appended to WAL, but they're not going to be flushed.
+* _FlushPendingWAL_ can be called from any thread. This is a blocking call that will cause the specified WAL to be flushed, after which pending requests will be signaled as completed. The idea is that this can be called from a worker thread. The interval you call this is a trade-off between latency and throughput.
+* _FlushPendingStore_ must be called from main thread. It will cause all dirty items to be written to disk in a new store. Call this occasionally when you feel your WALs have grown too large.
+* _CleanupWALs_ must be called from the main thread once in a while to delete WALs from disk that no longer have any references (i.e. everything in them is already in a store).
+* _PerformCompaction_ can be called from any thread. It's a blocking call that will do compaction of stores on disk. Note that you can only have one compaction operation going on at the same time.
+* _ApplyCompactionResult_ should be called on the main thread when _PerformCompaction_ has completed (on any thread).
+
 
 
 
