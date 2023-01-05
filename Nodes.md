@@ -2,8 +2,8 @@ A _node_ is the basic logical network building block of _jelly_. Since no actual
 
 Two types of nodes are available: 
 
-* Lock nodes: provides a table of blob keys, their locks, and some other metadata.
-* Blob nodes: this is where blobs are actually stored in a simple key-value table.
+* Lock nodes: provides a table of blob keys, their locks, and some other metadata. Can be replicated for increased reliability, but nothing will inherently break if these lose data.
+* Blob nodes: this is where blobs are actually stored in a simple key-value table. These can be scaled out horizontally for increased performance and/or replication.
 
 Code-wise they're simply C++ classes you instantiate and then they provide bunch of methods for you to call.
 
