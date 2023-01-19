@@ -1,16 +1,16 @@
-A _node_ is the basic logical network building block of _jelly_. Since no actual networking functionality is provided, you need you need to cook up your own system for letting nodes talk to each other. 
+A _node_ is the basic logical network building block of _jelly_, but since no actual networking functionality is provided, you need you need to cook up your own system for letting nodes talk to each other. 
 
 Two types of nodes are available: 
 
-* Lock nodes: provides a table of blob keys, their locks, and some other metadata. Can be replicated for increased reliability, but nothing will inherently break if these lose data.
+* Lock nodes: provides a table of keys, their locks, and some other metadata. Can be replicated for increased reliability, but nothing will inherently break if any of this data is lost.
 * Blob nodes: this is where blobs are actually stored in a simple key-value table. These can be scaled out horizontally for increased performance and/or replication.
 
-Code-wise they're simply C++ classes you instantiate and then they provide bunch of methods for you to call.
+Code-wise these nodes are C++ class templates you instantiate. Either you can embed them directly in a game server or you can use them in dedicated processes in a larger distributed system.
 
 Both node types function pretty much the same way and need similar housekeeping as I will describe later.
 
 ## Items
-A lock node item is basically a note of which game server (lock identifier) currently has exclusive access to a blob (if any). It also keeps track of which blob nodes has the latest version (by sequence number) of each blob. 
+A lock node item contains a note of which game server (lock identifier) currently has exclusive access to a key (if any). It also keeps track of which blob nodes has the latest version (by sequence number) of each blob. 
 
 A blob node item is just the blob (if resident in memory, otherwise information about where to get it from disk). It also includes the sequence number, so the game server can check it got the correct version.
 
