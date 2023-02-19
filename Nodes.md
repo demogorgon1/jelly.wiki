@@ -51,7 +51,7 @@ There is also an option to perform a _major compaction_, which will compact all 
 * Lock nodes: Both WALs and stores can be compressed as single streams because no random access is required. Both are only ever loaded during database restoration.
 * Blob nodes: When not all blobs fit in memory, jelly will load the latest version from whatever store file it's located in. Because of this random access, we can't treat blob node stores as single streams. Instead blobs items are compressed individually. Blob node WALs are compressed in the same way so we don't need to compress everything twice.
 
-Currently only ZSTD is the only compression algorithm available. 
+Currently ZSTD is the only compression algorithm available. 
 
 ## Housekeeping
 _Jelly_ does not spawn any threads itself, so the application must do that if it wants to benefit from multi-threading. However, _jelly_ is designed to work in a multi-threaded environment, you just need to be careful from which threads your call particular methods of the node.
