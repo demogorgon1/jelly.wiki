@@ -19,16 +19,16 @@ Items are stored in memory in a hash-table based on blob keys.
 ## Write-ahead logs (WALs)
 When a blob is updated on a blob node or a lock is acquired or released on a lock node, it is appended to a WAL on disk rather quickly. Completion of a request isn't signaled before it has been successfully written and flushed to a WAL. 
 
-In order to maximize write performance, multiple WALs can exist at the same time. 
+In order to maximize write performance, multiple WALs can exist at the same time.
 
 When a write request is completed it might for a while only be persisted in a WAL. 
 
 ## Stores
 If a WAL becomes too large or too old any items referenced by it will be flushed to disk in the form of a _store_. When a store has been succesfully written, the affected WALs can be deleted as we now know for a fact that any data in it now also exists in a store.
 
-Stores are basically just serialized items sorted by their keys.
+Stores are basically just serialized items sorted by their keys. 
 
-A store will never be modified after it has been written and they can be seen as immutable objects. 
+A store will never be modified after it has been written and they can be seen as immutable objects. These are somewhat equivalent to _SSTables_ in Cassandra and RocksDB.
 
 ## Compaction
 Since immutable stores are created once in a while because of dirty data, we need to clean up occasionally to remove some of them.
@@ -47,9 +47,11 @@ During compaction we can also prune _tombstones_, which are created when items a
 
 There is also an option to perform a _major compaction_, which will compact all stores in one sweep. As this can take some time, depending on how much data you have on disk, it should be seen as an offline maintenance task.
 
-## Lock nodes
+## Compression
+* Lock nodes: Both WALs and stores can be compressed as single streams because no random access is required. Both are only ever loaded during database restoration.
+* Blob nodes: When not all blobs fit in memory, jelly will load the latest version from whatever store file it's located in. Because of this random access, we can't treat blob node stores as single streams. Instead blobs items are compressed individually. Blob node WALs are compressed in the same way so we don't need to compress everything twice.
 
-## Blob nodes
+Currently only ZSTD is the only compression algorithm available. 
 
 ## Housekeeping
 _Jelly_ does not spawn any threads itself, so the application must do that if it wants to benefit from multi-threading. However, _jelly_ is designed to work in a multi-threaded environment, you just need to be careful from which threads your call particular methods of the node.
