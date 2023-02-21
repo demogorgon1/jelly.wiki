@@ -1,4 +1,3 @@
-Here you'll find documentation and some discussion about how _jelly_ works and why it looks like it does.
+Welcome to the _jelly_ wiki!
 
-* [[Overview]] of different approaches to online game data storage.
-* [[Nodes]] are the basic logical building blocks of a _jelly_ database.
+Browse the topics in the sidebar or jump to the [doxygen-generated documention](https://demogorgon1.github.io/jelly/index.html).
