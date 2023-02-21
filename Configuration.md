@@ -1,10 +1,10 @@
 # Integrating the configuration system
 The way configuration is supplied to _jelly_ might seem a little roundabout at first, but it looks the way it does to facilitate integration into an existing configuration management system:
 
-* The jelly::IConfigSource is implemented by the application and passed to the jelly::Host constructor.
+* The [jelly::IConfigSource](https://demogorgon1.github.io/jelly/classjelly_1_1IConfigSource.html) interface is implemented by the application and passed to the [jelly::IHost](https://demogorgon1.github.io/jelly/classjelly_1_1IHost.html) constructor.
 * _jelly_ will query this application-implemented interface for configuration values based on their string identifiers. 
 
-A simple jelly::IConfigSource implementation could be a wrapper for a plain text file with a list of key-value pairs, but if the application already has a more advanced configuration system it should be possible to hook it up as well.
+A simple [jelly::IConfigSource](https://demogorgon1.github.io/jelly/classjelly_1_1IConfigSource.html) implementation could be a wrapper for a plain text file with a list of key-value pairs, but if the application already has a more advanced configuration system it should be possible to hook it up as well.
 
 A list of all available options is exposed in the jelly::Config namespace. It should be possible to automatically generate a configuration schema from there.
 
