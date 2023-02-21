@@ -1,4 +1,4 @@
-# Integrating the configuration system
+# Overview
 The way configuration is supplied to _jelly_ might seem a little roundabout at first, but it looks the way it does to facilitate integration into an existing configuration management system:
 
 * The [jelly::IConfigSource](https://demogorgon1.github.io/jelly/classjelly_1_1IConfigSource.html) interface is implemented by the application and passed to the [jelly::IHost](https://demogorgon1.github.io/jelly/classjelly_1_1IHost.html) constructor.
