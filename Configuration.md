@@ -6,9 +6,21 @@ The way configuration is supplied to _jelly_ might seem a little roundabout at f
 
 A simple [jelly::IConfigSource](https://demogorgon1.github.io/jelly/classjelly_1_1IConfigSource.html) implementation could be a wrapper for a plain text file with a list of key-value pairs, but if the application already has a more advanced configuration system it should be possible to hook it up as well.
 
-A list of all available options is exposed in the jelly::Config namespace. It should be possible to automatically generate a configuration schema from there.
+[jelly::DefaultConfigSource](https://demogorgon1.github.io/jelly/classjelly_1_1DefaultConfigSource.html) offers a default implementation:
 
-jelly::DefaultConfigSource offers a default implementation for setting options.
+    jelly::DefaultConfigSource config;
+    config.SetString("max_resident_blob_size", "2GB");
+    
+    jelly::DefaultHost host(".", NULL, &config);
+
+## Generating a schema
+If your application needs a configuration schema, you can generate it using the information found in the [jelly::Config](https://demogorgon1.github.io/jelly/Config_8h.html) namespace:
+
+    for(uint32_t i = 0; i < jelly::Config::GetCount(); i++)
+    {
+        const jelly::Config::Info* option = jelly::Config::GetInfo(i);
+        // Here you can extract schema information for the option (like in the table below) 
+    }
 
 ## Options
 Option|Type|Restart Required|Default|Description
