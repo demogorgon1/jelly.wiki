@@ -5,12 +5,6 @@ You can use the [jelly::IStats](https://demogorgon1.github.io/jelly/classjelly_1
     jelly::IStats::Counter counter = host.GetStats()->GetCounter(jelly::IStats::ID_DISK_WRITE_BLOB_WAL_BYTES);
     printf("Blob node WAL disk writes: %zu MB/s\n", counter.m_rate / (1024 * 1024));
 
-Type|Description
-:-|:-
-Counter|An increasing value, its rate of change, and the moving average filtered rate. Useful for data transfer rates. See [jelly::IStats::Counter](https://demogorgon1.github.io/jelly/structjelly_1_1IStats_1_1Counter.html).
-Sampler|Samples a number and keeps track of minimum, maximum, average, and histogram. Mostly used for time measurements. See [jelly::IStats::Sampler](https://demogorgon1.github.io/jelly/structjelly_1_1IStats_1_1Sampler.html).
-Gauge|Measures the level of some number, for example disk space or memory used. See [jelly::IStats::Gauge](https://demogorgon1.github.io/jelly/structjelly_1_1IStats_1_1Gauge.html).
-
 ## Statistics
 
 Id|String Id|Type
