@@ -1,3 +1,16 @@
+## Overview
+
+_Jelly_ uses exceptions to report errors to the application. Unless a method or function is declared with the ```noexcept``` specifier, you should be prepared that it might throw a ```jelly::Exception::Code```. These are uint32_ts into which some information has been encoded:
+
+* Error: This identifies a unique place in the code where an error condition can occur. 
+* Context: Can be used to infer how we got to the place in the code where the error occurred. Usually this will identify the _jelly_ method or function that was called by the application.
+* RequestType: If the error happened while processing a request, this identifies the type.
+* LogFingerprint: When an error occurs (and an exception is thrown), a log line will be generated with extra information about what happened. The _log fingerprint_ can be used to find log lines associated with a ```jelly::Exception::Code```.
+
+See the [jelly::Exception](https://demogorgon1.github.io/jelly/Exception_8h.html) namespace for details.
+
+If an error happens while processing a request (for example an I/O error), the exception is caught internally and the ```jelly::Exception::Code``` is returned to the application after the request has been flagged as completed. This can be transferred to game server that originated the request where it can emit its own log line about the incident. This allows error traceability between different processes on the network. 
+
 ## Error list
 
 Id|Category|Description
