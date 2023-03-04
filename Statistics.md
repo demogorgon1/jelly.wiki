@@ -2,8 +2,10 @@
 
 You can use the [jelly::IStats](https://demogorgon1.github.io/jelly/classjelly_1_1IStats.html) interface (acquired through [jelly::IHost](https://demogorgon1.github.io/jelly/classjelly_1_1IHost.html)) to query internal database runtime statistics:
 
-    jelly::IStats::Counter counter = host.GetStats()->GetCounter(jelly::IStats::ID_DISK_WRITE_BLOB_WAL_BYTES);
-    printf("Blob node WAL disk writes: %zu MB/s\n", counter.m_rate / (1024 * 1024));
+```cpp
+jelly::IStats::Counter counter = host.GetStats()->GetCounter(jelly::IStats::ID_DISK_WRITE_BLOB_WAL_BYTES);
+printf("Blob node WAL disk writes: %zu MB/s\n", counter.m_rate / (1024 * 1024));
+```
 
 ## Statistics
 
