@@ -41,10 +41,13 @@ max_cleanup_wal_interval|interval|No|2m|HousekeepingAdvisor: Maximum time betwee
 max_resident_blob_count|size|No|1G|Maximum number of blobs to keep resident (cached). If blobs exceed this threshold, the oldest ones will be removed from the cache. If they're later requested they'll be read from a store on disk.
 max_resident_blob_size|size|No|1GB|Total size of blobs to keep resident (cached). If blobs exceed this threshold, the oldest ones will be removed from the cache. If they're later requested they'll be read from a store on disk.
 min_compaction_interval|interval|No|5s|HousekeepingAdvisor: Duration between compactions will never be shorter than this.
+min_low_prio_wal_flush_interval|interval|No|30s|HousekeepingAdvisor: Duration between low-priority WAL flushes will never be shorter than this.
 min_wal_flush_interval|interval|No|500ms|HousekeepingAdvisor: Duration between WAL flushes will never be shorter than this.
-pending_store_item_limit|uint32|No|30000|HousekeepingAdvisor: If number of unique pending items exceed this threshold a pending store flush will be triggered.
-pending_store_wal_item_limit|uint32|No|300000|HousekeepingAdvisor: If number of items written to pending WALs exceed this a pending store flush will be triggered.
+pending_store_item_limit|size|No|30000|HousekeepingAdvisor: If number of unique pending items exceed this threshold a pending store flush will be triggered.
+pending_store_wal_item_limit|size|No|300000|HousekeepingAdvisor: If number of items written to pending WALs exceed this a pending store flush will be triggered.
 pending_store_wal_size_limit|size|No|128MB|HousekeepingAdvisor: If total size of all WALs exceed this a pending store flush will be triggered.
+replicate_low_prio_requests|bool|Yes|true|If disabled, low-priority requests will not be submitted to the replication network.
 stcs_min_bucket_size|size|No|4|HousekeepingAdvisor: Minimum bucket size for STCS compaction.
 wal_concurrency|uint32|Yes|1|Number of WALs to keep open at the same time. These WALs can be flushed in parallel.
+wal_concurrency_low_prio|uint32|Yes|1|Number of low priority WALs to keep open at the same time. Like normal WALs these can be flushed in parallel.
 wal_size_limit|size|No|64MB|If a WAL file reaches this size it will be closed and a new one created.
